@@ -1,11 +1,10 @@
 # Student Assistant DTR and Attendance Monitoring System
-Phase 1 starter package — XAMPP + PHP + MySQL + Vanilla HTML/CSS/JavaScript.
+Starter package — XAMPP + PHP + MySQL + Vanilla HTML/CSS/JavaScript.
 
 ## Requirements
 - XAMPP (Apache and MySQL)
 - PHP 8.0+ recommended
 - MySQL/MariaDB included with XAMPP
-- Visual Studio Code
 
 ## Installation
 1. Extract `student-assistant-dtr` into `C:\xampp\htdocs\`.
@@ -34,5 +33,3 @@ Phase 1 starter package — XAMPP + PHP + MySQL + Vanilla HTML/CSS/JavaScript.
 - Uploaded identity documents must be stored outside the public web root. The configured default is `C:\xampp\student-assistant-dtr-private\uploads` (adjust if your XAMPP installation is elsewhere). Do not place student IDs or registration forms in a publicly browsable folder.
 - The schema is a development foundation. Before real deployment, add CSRF protection, rate limiting, email verification if required, audit logging for all sensitive actions, secure session settings, and a documented retention/deletion policy for uploaded documents.
 
-## Next development milestone
-After confirming that the database connection works, the next package/module should implement registration, secure document uploads, application status tracking, and administrator approval/rejection.
