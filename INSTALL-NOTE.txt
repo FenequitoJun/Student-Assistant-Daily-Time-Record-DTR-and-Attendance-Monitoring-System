@@ -1,0 +1,7 @@
+PHASE 5 INSTALLATION
+1. Back up your project folder and student_assistant_dtr database.
+2. Import database/phase5_migration.sql ONCE using phpMyAdmin.
+3. Merge admin/, student/, and assets/ into C:\xampp\htdocs\student-assistant-dtr\.
+4. Keep config/, includes/, root login/registration files, and private uploads unchanged.
+5. Set PHP timezone to Asia/Manila and restart Apache.
+6. Open admin/attendance.php and test using the checklist in README-PHASE5.md.

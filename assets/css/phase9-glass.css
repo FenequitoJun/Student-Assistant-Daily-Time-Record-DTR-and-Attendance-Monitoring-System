@@ -1,0 +1,116 @@
+/* Phase 9 glass surfaces + proximity border glow (blue system palette). */
+:root {
+  --glass-bg: rgba(255, 255, 255, .72);
+  --glass-edge: rgba(255, 255, 255, .82);
+  --glow-navy: #183b66;
+  --glow-blue: #2563eb;
+  --glow-sky: #60a5fa;
+  --glow-pale: #bfdbfe;
+}
+
+/* Frosted navigation surface. */
+.app-header {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: 0 12px 34px rgba(24, 59, 102, .10), inset 0 1px 0 rgba(255,255,255,.88) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+
+/* Glass table shell. The gradient is painted in the transparent border itself,
+   so horizontal scrolling cannot clip the glow as an absolutely-positioned
+   pseudo-element could. */
+.table-wrap {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  border: 1.5px solid transparent !important;
+  border-radius: 14px !important;
+  background:
+    linear-gradient(rgba(255,255,255,.74), rgba(255,255,255,.68)) padding-box,
+    conic-gradient(from var(--glow-angle, 0deg) at var(--glow-x, 50%) var(--glow-y, 50%),
+      rgba(24,59,102,0) 0deg,
+      rgba(37,99,235,0) 90deg,
+      rgba(96,165,250,0) 180deg,
+      rgba(191,219,254,0) 270deg,
+      rgba(24,59,102,0) 360deg) border-box;
+  box-shadow: 0 10px 28px rgba(24,59,102,.075), inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  transition: box-shadow .22s ease, background-color .22s ease;
+}
+.table-wrap.glow-active {
+  background:
+    linear-gradient(rgba(255,255,255,.78), rgba(255,255,255,.72)) padding-box,
+    conic-gradient(from var(--glow-angle, 0deg) at var(--glow-x, 50%) var(--glow-y, 50%),
+      rgba(24,59,102,.08) 0deg,
+      rgba(37,99,235,.22) 35deg,
+      rgba(96,165,250,1) 75deg,
+      rgba(191,219,254,1) 110deg,
+      rgba(37,99,235,.92) 155deg,
+      rgba(24,59,102,.10) 205deg,
+      rgba(24,59,102,.08) 250deg,
+      rgba(24,59,102,.08) 360deg) border-box;
+  box-shadow: 0 12px 32px rgba(37,99,235,.13), 0 0 24px rgba(96,165,250,.13), inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+/* Keep the table surface translucent while preserving legible text. */
+.table {
+  background: rgba(255,255,255,.52) !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.table th {
+  background: rgba(239,246,255,.86) !important;
+  color: #263f60 !important;
+}
+.table td { background: rgba(255,255,255,.42); }
+.table tbody tr:hover td { background: rgba(219,234,254,.56); }
+.table thead th:first-child { border-top-left-radius: 10px; }
+.table thead th:last-child { border-top-right-radius: 10px; }
+
+/* Navigation glow remains a thin animated edge. */
+.app-header::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .22s ease;
+  background: conic-gradient(from var(--glow-angle, 0deg) at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(24,59,102,0) 0deg,
+    rgba(37,99,235,.10) 35deg,
+    rgba(96,165,250,.98) 75deg,
+    rgba(191,219,254,.96) 110deg,
+    rgba(37,99,235,.88) 155deg,
+    rgba(24,59,102,.08) 205deg,
+    rgba(24,59,102,0) 250deg,
+    rgba(24,59,102,0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.app-header.glow-active::after { opacity: 1; }
+.app-header.glow-active {
+  box-shadow: 0 12px 34px rgba(37,99,235,.12), 0 0 22px rgba(96,165,250,.10), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .app-header::after { display: none; }
+  .table-wrap { background: rgba(255,255,255,.88) padding-box, rgba(255,255,255,.88) border-box; }
+}
+@media (max-width: 700px) {
+  .app-header, .table-wrap {
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+    backdrop-filter: blur(12px) saturate(130%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-header::after, .table-wrap { transition: none; }
+}
